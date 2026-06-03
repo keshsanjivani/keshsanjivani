@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keshsanjivani | Premium Ayurvedic Hair Care</title>
+    <meta name="description" content="Ancient Ayurvedic Wisdom meets Modern Hair Science. Discover our premium hair oil formulated with Amla, Bhringraj, Rosemary, and Methi.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Shopping Cart Overlay & Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cart-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items will be injected here via JS -->
+            <div class="empty-cart-msg">Your cart is currently empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" id="checkout-btn">Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Header / Navigation -->
+    <header class="header glass" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text">Keshsanjivani</span>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#ingredients" class="nav-link">Ingredients</a></li>
+                    <li><a href="#benefits" class="nav-link">Benefits</a></li>
+                    <li><a href="#science" class="nav-link">Our Process</a></li>
+                    <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <a href="#" class="cart-icon" id="cart-icon"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge" id="cart-badge">0</span></a>
+                <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Scroll Animation) -->
+    <div id="scroll-container" class="hero-scroll" id="home">
+        <div class="sticky-container">
+            <canvas id="scroll-canvas"></canvas>
+            <div class="overlay-text reveal active">
+                <h1 class="hero-title" style="margin-bottom: 0;">Ancient Ayurvedic Wisdom,<br>Modern Hair Science.</h1>
+                <p class="hero-subtitle" style="font-size: 1.2rem; font-weight: 400; opacity: 0.8; margin-top: 1rem;">Scroll down to experience the formulation.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Ingredient Showcase -->
+        <section class="ingredients section-padding" id="ingredients">
+            <div class="container text-center">
+                <h2 class="section-title reveal">Nature's Finest Ingredients</h2>
+                <p class="section-subtitle reveal">Carefully selected Ayurvedic herbs renowned for their powerful hair-revitalizing properties.</p>
+                
+                <div class="ingredient-grid">
+                    <div class="ingredient-card reveal glass">
+                        <div class="ingredient-img">
+                            <img src="assets/amla.png" alt="Amla">
+                        </div>
+                        <h3>Amla</h3>
+                        <p>Rich in Vitamin C, stimulates hair growth and prevents premature graying.</p>
+                    </div>
+                    <div class="ingredient-card reveal glass">
+                        <div class="ingredient-img">
+                            <img src="assets/bhringraj.png" alt="Bhringraj">
+                        </div>
+                        <h3>Bhringraj</h3>
+                        <p>The "King of Herbs" for hair growth, deeply nourishes the scalp and roots.</p>
+                    </div>
+                    <div class="ingredient-card reveal glass">
+                        <div class="ingredient-img">
+                            <img src="assets/rosemary.png" alt="Rosemary">
+                        </div>
+                        <h3>Rosemary</h3>
+                        <p>Improves cellular generation and scalp circulation, thickening hair strands.</p>
+                    </div>
+                    <div class="ingredient-card reveal glass">
+                        <div class="ingredient-img">
+                            <img src="assets/methi.png" alt="Methi">
+                        </div>
+                        <h3>Methi</h3>
+                        <p>Packed with proteins and nicotinic acid, stops hair fall and dandruff.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why Keshsanjivani -->
+        <section class="why-us section-padding" id="why-us">
+            <div class="container text-center">
+                <h2 class="section-title reveal">Why Choose Keshsanjivani</h2>
+                <div class="features-grid">
+                    <div class="feature-item reveal">
+                        <i class="fa-solid fa-leaf feature-icon"></i>
+                        <h4>100% Natural</h4>
+                        <p>Chemical-free, paraben-free formulation.</p>
+                    </div>
+                    <div class="feature-item reveal">
+                        <i class="fa-solid fa-shield-halved feature-icon"></i>
+                        <h4>Reduces Hair Fall</h4>
+                        <p>Strengthens roots and minimizes breakage.</p>
+                    </div>
+                    <div class="feature-item reveal">
+                        <i class="fa-solid fa-droplet feature-icon"></i>
+                        <h4>Deep Hydration</h4>
+                        <p>Restores moisture and shine to dull hair.</p>
+                    </div>
+                    <div class="feature-item reveal">
+                        <i class="fa-solid fa-seedling feature-icon"></i>
+                        <h4>Promotes Growth</h4>
+                        <p>Stimulates dormant follicles naturally.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Benefits -->
+        <section class="benefits section-padding bg-emerald" id="benefits">
+            <div class="container split-layout">
+                <div class="split-image reveal">
+                    <img src="assets/hero_bottle.png" alt="Bottle Profile" class="benefit-bottle">
+                </div>
+                <div class="split-content reveal">
+                    <h2 class="section-title text-white">Transform Your Hair Routine</h2>
+                    <p class="text-white" style="opacity: 0.9; margin-bottom: 2rem;">Discover the science behind our premium Ayurvedic formulation. We blend ancient botanical wisdom with modern extraction techniques to deliver unmatched results.</p>
+                    <ul class="benefit-list">
+                        <li><i class="fa-solid fa-check text-gold"></i> Clinically tested to reduce hair fall by up to 80%</li>
+                        <li><i class="fa-solid fa-check text-gold"></i> Visible new hair growth in just 4-6 weeks</li>
+                        <li><i class="fa-solid fa-check text-gold"></i> Protects against environmental damage</li>
+                        <li><i class="fa-solid fa-check text-gold"></i> Non-greasy, fast-absorbing luxury formula</li>
+                    </ul>
+                    <a href="#shop" class="btn btn-outline" style="color: var(--color-gold); border-color: var(--color-gold); margin-top: 2rem;">Get Yours Today</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ayurveda Meets Science -->
+        <section class="science section-padding" id="science">
+            <div class="container text-center">
+                <h2 class="section-title reveal">Ayurveda Meets Modern Science</h2>
+                <p class="section-subtitle reveal">Our proprietary 4-step process ensures maximum efficacy and purity.</p>
+                <div class="timeline">
+                    <div class="timeline-item reveal">
+                        <div class="timeline-icon">1</div>
+                        <div class="timeline-content">
+                            <h4>Ethical Sourcing</h4>
+                            <p>Handpicked herbs from pristine environments.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-icon">2</div>
+                        <div class="timeline-content">
+                            <h4>Cold-Press Extraction</h4>
+                            <p>Preserving the delicate bioactive compounds.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-icon">3</div>
+                        <div class="timeline-content">
+                            <h4>Scientific Blending</h4>
+                            <p>Optimized ratios for maximum absorption.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-icon">4</div>
+                        <div class="timeline-content">
+                            <h4>Quality Control</h4>
+                            <p>Rigorous testing for purity and safety.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Customer Testimonials -->
+        <section class="testimonials section-padding bg-sage" id="reviews">
+            <div class="container text-center">
+                <h2 class="section-title reveal" style="color: var(--color-charcoal);">What Our Customers Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card reveal glass">
+                        <div class="stars">
+                            <i class="fa-solid fa-star text-gold"></i>
+                            <i class="fa-solid fa-star text-gold"></i>
+                            <i class="fa-solid fa-star text-gold"></i>
+                            <i class="fa-solid fa-star text-gold"></i>
+                            <i class="fa-solid fa-star text-gold"></i>
+                        </div>
+                        <p class="review-text">"The most luxurious hair oil I've ever used. The scent is calming, and my hair fall stopped within a month. Highly recommended!"</p>
+                        <h4 class="customer-name">- Priya S.</h4>
+                    </div>
+                    <div class="testimonial-card reveal glass">
+                        <div class="stars">
+                            <i class="fa-solid fa-star text-gold"></i>
+                            <i class="fa-solid fa-star text-gold"></i>
+                            <i class="fa-solid fa-star text-gold"></i>
+                            <i class="fa-solid fa-star text-gold"></i>
+                            <i class="fa-solid fa-star text-gold"></i>
+                        </div>
+                        <p class="review-text">"Keshsanjivani feels like a premium spa treatment at home. My hair is noticeably thicker and softer. Worth every penny."</p>
+                        <h4 class="customer-name">- Anjali M.</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Section -->
+        <section class="shop-section section-padding" id="shop">
+            <div class="container split-layout">
+                <div class="split-image reveal">
+                    <div class="shop-image-wrapper">
+                        <img src="assets/hero_bottle.png" alt="Keshsanjivani Hair Oil">
+                    </div>
+                </div>
+                <div class="split-content reveal">
+                    <h2 class="section-title">Keshsanjivani Hair Oil</h2>
+                    <div class="price-tag">$45.00</div>
+                    <div class="reviews-badge">
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star-half-stroke text-gold"></i>
+                        <span>(128 Reviews)</span>
+                    </div>
+                    <p style="margin: 1.5rem 0;">A premium blend of Amla, Bhringraj, Rosemary, and Methi. Deeply nourishes the scalp, reduces hair fall, and promotes thick, healthy growth. 100ml / 3.4 fl oz.</p>
+                    
+                    <div class="purchase-actions">
+                        <div class="quantity-selector">
+                            <button id="qty-minus">-</button>
+                            <input type="number" id="qty-input" value="1" min="1" max="10">
+                            <button id="qty-plus">+</button>
+                        </div>
+                        <button class="btn btn-primary" id="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                    
+                    <ul class="shop-guarantees">
+                        <li><i class="fa-solid fa-truck-fast"></i> Free Shipping on orders over $50</li>
+                        <li><i class="fa-solid fa-rotate-left"></i> 30-Day Money-Back Guarantee</li>
+                        <li><i class="fa-solid fa-leaf"></i> 100% Organic & Cruelty-Free</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Story -->
+        <section class="brand-story section-padding" id="story">
+            <div class="container split-layout">
+                <div class="split-content reveal">
+                    <h2 class="section-title">Our Heritage</h2>
+                    <p>Keshsanjivani was born from a desire to bring authentic Ayurvedic hair care to the modern world. We source our ingredients directly from organic farms in Kerala, ensuring the highest purity and potency.</p>
+                    <p>Every drop of our oil is a testament to the ancient wisdom passed down through generations, refined by modern scientific extraction for the ultimate luxury experience.</p>
+                </div>
+                <div class="split-image reveal">
+                    <div class="story-image-placeholder">
+                        <i class="fa-solid fa-leaf text-emerald" style="font-size: 5rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq section-padding bg-gray-light" id="faq">
+            <div class="container">
+                <h2 class="section-title text-center reveal">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item reveal">
+                        <div class="faq-question">
+                            <h4>How often should I use the oil?</h4>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>For best results, we recommend massaging the oil into your scalp 2-3 times a week, leaving it overnight or for at least 2 hours before washing.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <div class="faq-question">
+                            <h4>Is it suitable for chemically treated hair?</h4>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, our formula is completely natural and safe for color-treated or chemically processed hair. It actually helps repair the damage.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <div class="faq-question">
+                            <h4>How long before I see results?</h4>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Most customers notice a significant reduction in hair fall within 3-4 weeks, with new growth visible after 6-8 weeks of consistent use.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-charcoal">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3 class="logo-text text-white">Keshsanjivani</h3>
+                <p>Ancient Ayurvedic Wisdom,<br>Modern Hair Science.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#ingredients">Ingredients</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Subscribe for exclusive offers and hair care tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Keshsanjivani. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
